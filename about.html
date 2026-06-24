@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us – Pushkar Advertising Agency</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --orange: #FF6B00; --orange-light: #FF8C35;
+      --dark: #0D0D0D; --dark2: #1A1A1A; --gray: #2E2E2E;
+      --white: #FFFFFF; --text-muted: #999;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Open Sans', sans-serif; background: var(--dark); color: var(--white); }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 60px; background: rgba(13,13,13,0.95);
+      border-bottom: 1px solid rgba(255,107,0,0.15); backdrop-filter: blur(8px);
+    }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-icon { width: 40px; height: 40px; background: var(--orange); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 18px; color: #fff; }
+    .logo-text { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 17px; color: #fff; line-height: 1.2; }
+    .logo-text span { color: var(--orange); }
+    .nav-links { display: flex; align-items: center; gap: 30px; list-style: none; }
+    .nav-links a { text-decoration: none; color: #ccc; font-size: 14px; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--orange); }
+    .nav-cta { background: var(--orange); color: #fff; padding: 10px 24px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px; transition: background .2s; }
+    .nav-cta:hover { background: var(--orange-light); }
+
+    /* PAGE HERO */
+    .page-hero {
+      padding: 140px 60px 70px;
+      background: radial-gradient(ellipse at 60% 50%, rgba(255,107,0,0.1) 0%, transparent 60%), var(--dark);
+      text-align: center;
+    }
+    .page-tag { font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: 16px; }
+    .page-hero h1 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(36px,5vw,64px); line-height: 1.1; margin-bottom: 20px; }
+    .page-hero h1 em { color: var(--orange); font-style: normal; }
+    .page-hero p { font-size: 18px; color: #aaa; max-width: 600px; margin: 0 auto; line-height: 1.7; }
+
+    /* CONTENT */
+    section { padding: 80px 60px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-tag { font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: 16px; }
+    .section-title { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: clamp(26px,3.5vw,42px); line-height: 1.2; margin-bottom: 16px; }
+    .section-title em { color: var(--orange); font-style: normal; }
+
+    /* STORY */
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .story-img {
+      border-radius: 16px; overflow: hidden;
+      background: var(--gray); border: 1px solid rgba(255,107,0,0.2);
+      padding: 60px; text-align: center;
+    }
+    .story-big-icon { font-size: 100px; display: block; margin-bottom: 20px; }
+    .story-img-caption { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 22px; color: var(--orange); }
+    .story-img-sub { color: #777; font-size: 14px; margin-top: 6px; }
+    .story-text p { font-size: 16px; color: #bbb; line-height: 1.8; margin-bottom: 20px; }
+    .story-text p:last-child { margin-bottom: 0; }
+
+    /* MISSION VISION */
+    .mv-bg { background: var(--dark2); }
+    .mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    .mv-card { background: var(--gray); border-radius: 14px; padding: 44px 36px; border: 1px solid rgba(255,107,0,0.12); }
+    .mv-card h3 { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 22px; margin-bottom: 16px; }
+    .mv-card h3 span { color: var(--orange); }
+    .mv-card p { color: #999; font-size: 15px; line-height: 1.8; }
+
+    /* VALUES */
+    .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-top: 40px; }
+    .value-card { background: var(--dark2); border-radius: 12px; padding: 30px 24px; border: 1px solid rgba(255,107,0,0.08); text-align: center; transition: border-color .2s; }
+    .value-card:hover { border-color: rgba(255,107,0,0.35); }
+    .value-icon { font-size: 40px; margin-bottom: 14px; }
+    .value-card h4 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+    .value-card p { font-size: 13px; color: #888; line-height: 1.6; }
+
+    /* TEAM */
+    .team-bg { background: var(--dark2); }
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+    .team-card { background: var(--gray); border-radius: 12px; padding: 36px 24px; text-align: center; border: 1px solid rgba(255,255,255,0.05); transition: border-color .2s; }
+    .team-card:hover { border-color: rgba(255,107,0,0.35); }
+    .team-avatar { width: 80px; height: 80px; border-radius: 50%; background: var(--orange); margin: 0 auto 18px; display: flex; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 28px; color: #fff; }
+    .team-card h4 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+    .team-role { font-size: 13px; color: var(--orange); font-weight: 600; margin-bottom: 10px; }
+    .team-card p { font-size: 13px; color: #888; line-height: 1.6; }
+
+    /* STATS */
+    .stats-banner { background: linear-gradient(135deg, var(--orange) 0%, #cc4400 100%); padding: 70px 60px; text-align: center; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; max-width: 1000px; margin: 0 auto; }
+    .stat-item h3 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 48px; margin-bottom: 8px; }
+    .stat-item p { font-size: 14px; color: rgba(255,255,255,0.8); }
+
+    /* CTA */
+    .cta-banner { background: var(--dark2); padding: 80px 60px; text-align: center; }
+    .cta-banner h2 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(26px,4vw,44px); margin-bottom: 14px; }
+    .cta-banner h2 em { color: var(--orange); font-style: normal; }
+    .cta-banner p { color: #999; font-size: 17px; margin-bottom: 32px; }
+    .btn-primary { background: var(--orange); color: #fff; padding: 15px 34px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 15px; transition: all .2s; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-primary:hover { background: var(--orange-light); }
+    .btn-wa { background: #25D366; color: #fff; padding: 15px 34px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 15px; transition: all .2s; display: inline-flex; align-items: center; gap: 8px; margin-left: 12px; }
+    .btn-wa:hover { background: #1db954; }
+
+    /* FOOTER */
+    footer { background: #000; padding: 50px 60px; border-top: 1px solid rgba(255,107,0,0.2); text-align: center; }
+    footer p { color: #555; font-size: 13px; }
+    footer p a { color: var(--orange); text-decoration: none; }
+
+    /* WHATSAPP */
+    .whatsapp-float { position: fixed; bottom: 28px; right: 28px; z-index: 9999; width: 56px; height: 56px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,0.4); transition: transform .2s; }
+    .whatsapp-float:hover { transform: scale(1.1); }
+    .whatsapp-float svg { width: 30px; height: 30px; fill: #fff; }
+
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links, .nav-cta { display: none; }
+      .page-hero { padding: 110px 24px 50px; }
+      section { padding: 50px 24px; }
+      .story-grid, .mv-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2,1fr); }
+      .stats-banner, .cta-banner { padding: 50px 24px; }
+      footer { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">
+    <div class="logo-icon">P</div>
+    <div class="logo-text">Pushkar <span>Advertising</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="more.html">More</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Get a Free Quote</a>
+</nav>
+
+<div class="page-hero">
+  <div class="page-tag">Our Story</div>
+  <h1>Built on Creativity.<br><em>Driven by Results.</em></h1>
+  <p>We are Pushkar Advertising Agency — Punjab's go-to creative and digital marketing powerhouse since 2012.</p>
+</div>
+
+<!-- OUR STORY -->
+<section>
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-img">
+        <span class="story-big-icon">🏆</span>
+        <div class="story-img-caption">12+ Years of Excellence</div>
+        <div class="story-img-sub">Serving Punjab's businesses since 2012</div>
+      </div>
+      <div class="story-text">
+        <div class="section-tag">Who We Are</div>
+        <h2 class="section-title">Your Brand's <em>Growth Partner</em></h2>
+        <p>Pushkar Advertising Agency was founded in 2012 with one goal: to help Punjab's businesses stand out in a crowded marketplace. What started as a small printing and hoarding company in Ludhiana has grown into a full-service advertising powerhouse.</p>
+        <p>Today, we serve 500+ clients across Punjab — from small local shops to large corporations — providing end-to-end advertising solutions: outdoor media, digital marketing, brand design, media buying, and campaign strategy.</p>
+        <p>Our team of 30+ creative professionals, strategists, and media experts work tirelessly to ensure every rupee you invest in advertising delivers measurable results. We don't just create ads — we build brands that last.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION VISION -->
+<section class="mv-bg">
+  <div class="container">
+    <div class="section-tag" style="text-align:center">Our Purpose</div>
+    <h2 class="section-title" style="text-align:center;margin-bottom:40px">Mission & <em>Vision</em></h2>
+    <div class="mv-grid">
+      <div class="mv-card">
+        <h3>🎯 Our <span>Mission</span></h3>
+        <p>To empower businesses across Punjab with bold, effective, and affordable advertising solutions that create real brand value and measurable business growth. We believe every business — big or small — deserves world-class marketing.</p>
+      </div>
+      <div class="mv-card">
+        <h3>🌟 Our <span>Vision</span></h3>
+        <p>To become India's most trusted regional advertising agency, known for creative excellence, transparent client relationships, and campaigns that genuinely transform businesses. We're building towards a future where every Punjab brand is a national name.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section>
+  <div class="container">
+    <div class="section-tag" style="text-align:center">What We Stand For</div>
+    <h2 class="section-title" style="text-align:center">Our Core <em>Values</em></h2>
+    <div class="values-grid">
+      <div class="value-card"><div class="value-icon">💡</div><h4>Creativity First</h4><p>Every campaign starts with a bold idea. We never settle for the average or the expected.</p></div>
+      <div class="value-card"><div class="value-icon">📊</div><h4>Results Matter</h4><p>Beautiful ads that don't perform are just art. Every campaign is designed to drive real business outcomes.</p></div>
+      <div class="value-card"><div class="value-icon">🤝</div><h4>Client Partnership</h4><p>We treat our clients' businesses like our own. Your success is our success.</p></div>
+      <div class="value-card"><div class="value-icon">✅</div><h4>Full Transparency</h4><p>No hidden fees, no surprises. Complete visibility into your campaign performance and spend.</p></div>
+      <div class="value-card"><div class="value-icon">⚡</div><h4>Speed & Agility</h4><p>Markets move fast. We move faster — executing campaigns without cutting corners on quality.</p></div>
+      <div class="value-card"><div class="value-icon">🌱</div><h4>Continuous Growth</h4><p>We invest in learning new trends and technologies so your campaigns are always cutting-edge.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-bg">
+  <div class="container">
+    <div class="section-tag" style="text-align:center">The People</div>
+    <h2 class="section-title" style="text-align:center;margin-bottom:40px">Meet Our <em>Team</em></h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">P</div>
+        <h4>Pushkar Jain</h4>
+        <div class="team-role">Founder & CEO</div>
+        <p>15+ years in advertising. Visionary leader who built Pushkar Agency from the ground up.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">R</div>
+        <h4>Riya Kapoor</h4>
+        <div class="team-role">Creative Director</div>
+        <p>Award-winning designer with expertise in brand identity and visual storytelling.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">A</div>
+        <h4>Arjun Mehra</h4>
+        <div class="team-role">Digital Marketing Head</div>
+        <p>Google & Meta certified expert specializing in performance campaigns and ROI.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">S</div>
+        <h4>Sunita Gupta</h4>
+        <div class="team-role">Client Relations Manager</div>
+        <p>Your dedicated point of contact — always available, always helpful, always on WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BANNER -->
+<div class="stats-banner">
+  <div class="stats-grid">
+    <div class="stat-item"><h3>500+</h3><p>Happy Clients</p></div>
+    <div class="stat-item"><h3>12+</h3><p>Years Experience</p></div>
+    <div class="stat-item"><h3>30+</h3><p>Team Members</p></div>
+    <div class="stat-item"><h3>98%</h3><p>Satisfaction Rate</p></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <h2>Let's Build Something <em>Remarkable</em> Together</h2>
+  <p>Get in touch today for a free brand consultation and campaign proposal.</p>
+  <a href="contact.html" class="btn-primary">Contact Us ➜</a>
+  <a href="https://wa.me/917814947299" target="_blank" class="btn-wa">💬 WhatsApp Us</a>
+</div>
+
+<footer>
+  <p>© 2025 Pushkar Advertising Agency | <a href="index.html">Home</a> | <a href="contact.html">Contact</a> | Ludhiana, Punjab</p>
+</footer>
+
+<a href="https://wa.me/917814947299" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+</body>
+</html>
